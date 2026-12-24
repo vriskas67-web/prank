@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:label="SHERLOCK" android:icon="@android:drawable/star_big_on">
+    <application android:label="SHERLOCK" android:icon="@drawable/icon">
         <activity android:name=".MainActivity" android:exported="true"
             android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
             <intent-filter>
