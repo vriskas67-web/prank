@@ -14,6 +14,8 @@ jobs:
           cp AndroidManifest.xml app/src/main/
           cp MainActivity.java app/src/main/java/com/example/prank/
           cp sound.mp3 app/src/main/res/raw/
+                    mkdir -p app/src/main/res/drawable
+          cp icon.png app/src/main/res/drawable/
           echo "plugins { id 'com.android.application' version '8.5.2' apply false }" > build.gradle
           cat > app/build.gradle <<EOF
           plugins { id 'com.android.application' }
