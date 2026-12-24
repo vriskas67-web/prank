@@ -9,6 +9,20 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
+      - run: |
+          mkdir -p app/src/main/java/com/example/prank app/src/main/res/raw
+          cp AndroidManifest.xml app/src/main/
+          cp MainActivity.java app/src/main/java/com/example/prank/
+          cp sound.mp3 app/src/main/res/raw/
+          echo "plugins { id 'com.android.application' version '8.5.2' apply false }" > build.gradle
+          cat > app/build.gradle <<EOF
+          plugins { id 'com.android.application' }
+          android {
+              namespace 'com.example.prank'
+              compileSdk 34
+              defaultConfig { applicationId 'com.example.prank'; minSdk 21; targetSdk 34; versionCode 1; versionName '1.0' }
+          }
+          EOF
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: app/build/outputs/apk/debug/app-debug.apk }
